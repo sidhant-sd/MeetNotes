@@ -1,0 +1,12 @@
+pyaudiowpatch
+numpy
+faster-whisper
+sherpa-onnx
+google-genai
+chromadb
+sentence-transformers
+fastapi
+uvicorn[standard]
+msal
+python-dotenv
+markdown-it-py

@@ -1,0 +1,23 @@
+# Secrets / local config
+.env
+.claude/
+
+# Data (meeting audio, transcripts, DB, vector store, model weights)
+recordings/
+chroma_data/
+models/
+*.db
+*.wav
+
+# Internal notes / planning docs (not part of the app)
+DEVLOG.md
+meeting-assistant-outline.md
+mentor-discovery-tech-stack.md
+other-ai-features-tech-stack.md
+
+# Python / env
+.venv/
+__pycache__/
+*.pyc
+nul
+.token_cache*

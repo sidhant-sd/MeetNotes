@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MeetNotes</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <h1>MeetNotes</h1>
+    <div class="topbar-controls">
+      <a id="calendar-link" href="/auth/calendar/start" class="calendar-badge">Connect Calendar</a>
+      <span id="status-pill" class="status-pill status-idle">Idle</span>
+      <button id="record-btn" class="btn btn-primary">Start Recording</button>
+    </div>
+  </header>
+
+  <div id="error-banner" class="error-banner hidden no-print">
+    <span id="error-text"></span>
+    <button id="error-dismiss" class="btn-dismiss">&times;</button>
+  </div>
+
+  <main class="layout">
+    <aside class="sidebar no-print">
+      <h2>Meetings</h2>
+      <ul id="meeting-list" class="meeting-list"></ul>
+    </aside>
+
+    <section class="content">
+      <div id="empty-state" class="empty-state">
+        Select a meeting from the list, or start a new recording.
+      </div>
+
+      <div id="meeting-detail" class="meeting-detail hidden">
+        <div class="meeting-detail-header">
+          <div>
+            <h2 id="meeting-title"></h2>
+            <p id="meeting-meta" class="meeting-meta"></p>
+          </div>
+          <button id="export-pdf-btn" class="btn btn-secondary no-print">Export PDF</button>
+        </div>
+
+        <div class="speaker-labeling no-print">
+          <button id="label-speakers-btn" class="btn btn-secondary">Label Speakers</button>
+          <div id="speaker-form" class="speaker-form hidden">
+            <div id="speaker-fields" class="speaker-fields"></div>
+            <div class="speaker-form-actions">
+              <button id="speaker-save-btn" class="btn btn-primary">Save Names</button>
+              <button id="speaker-cancel-btn" class="btn btn-secondary">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="notes-content" class="notes-content"></div>
+
+        <div id="process-notes-section" class="hidden">
+          <h2>Process Documentation</h2>
+          <div id="process-notes-content" class="notes-content"></div>
+        </div>
+
+        <div class="qa-panel no-print">
+          <div class="qa-header">
+            <h3>Ask a question</h3>
+            <div class="qa-scope-toggle">
+              <label>
+                <input type="radio" name="qa-scope" value="all" checked />
+                All meetings
+              </label>
+              <label>
+                <input type="radio" name="qa-scope" value="this" />
+                This meeting
+              </label>
+              <select id="qa-model" class="qa-model-select"></select>
+            </div>
+          </div>
+          <div id="qa-messages" class="qa-messages"></div>
+          <form id="qa-form" class="qa-form">
+            <input id="qa-input" type="text" placeholder="e.g. what did we decide about the budget?" autocomplete="off" />
+            <button type="submit" class="btn btn-secondary">Ask</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <aside id="attendees-sidebar" class="attendees-sidebar hidden">
+      <h2>Attendees</h2>
+      <ul id="attendees-list" class="attendees-list"></ul>
+      <div class="attendees-add no-print">
+        <input id="attendee-name-input" type="text" placeholder="Add attendee name" autocomplete="off" />
+        <button id="attendee-add-btn" class="btn btn-secondary">Add</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
